@@ -1,89 +1,37 @@
 {
   "kind": "build_request",
-  "title": "Revamp Home page with richer 3D hero, slide-based sections, and updated RBS.ASIA logo",
+  "title": "Generate a downloadable ZIP that includes the production frontend build in frontend/dist",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-9",
-      "text": "Enhance the Home page hero experience to be more visually attractive by increasing the 3D animation richness (more dynamic motion/objects/layering) while preserving accessibility behavior (respect the existing reduced-motion preference fallback).",
+      "id": "REQ-14",
+      "text": "Run and include the production frontend build output in the downloadable project ZIP so that `frontend/dist` exists and contains deployable static assets (including `index.html` and bundled JS/CSS assets), rather than only source folders.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-4"
+          "msg-1"
         ],
         "quotes": [
-          "need more attractive home page with more 3d animation and slides and a different logo design"
+          "Produce a downloadable project ZIP for rbs.asia that includes the built production frontend output in frontend/dist."
         ]
       },
       "acceptanceCriteria": [
-        "On the Home page, the hero area displays a noticeably richer 3D scene than the current single distorted sphere + particle field.",
-        "When the user prefers reduced motion, the Home hero does not render the animated Canvas scene and instead shows a static/low-motion fallback (no continuous animation).",
-        "No regressions in page performance that cause obvious stutter on typical laptop/desktop GPUs (scene should remain responsive and not block scrolling)."
-      ]
-    },
-    {
-      "id": "REQ-10",
-      "text": "Add a slide-based section on the Home page (a carousel/slider) to showcase key messages (e.g., services/value propositions/insights) with clear navigation controls and smooth transitions, visually integrated with the existing hero/3D experience.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-4"
-        ],
-        "quotes": [
-          "need more attractive home page with more 3d animation and slides and a different logo design"
-        ]
-      },
-      "acceptanceCriteria": [
-        "The Home page includes a slider/carousel component with at least 3 slides and visible navigation (arrows and/or dots) and optional auto-advance that can be paused/stopped via user interaction.",
-        "Slide content is readable on mobile and desktop, and transitions do not trigger motion when reduced-motion is enabled (use instant transitions or a minimal fade).",
-        "Carousel does not break existing Home page navigation/CTAs (\"Personalize Your Experience\" and \"Explore Services\" still work)."
-      ]
-    },
-    {
-      "id": "REQ-11",
-      "text": "Create and apply a different logo design for RBS.ASIA by updating the site-wide brand assets and replacing all current logo/icon references (header logo, footer logo, favicon, and apple-touch-icon) to use the new files served as static frontend assets.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-4"
-        ],
-        "quotes": [
-          "need more attractive home page with more 3d animation and slides and a different logo design"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Site header and footer display the updated RBS.ASIA logo asset instead of the current one.",
-        "The browser tab favicon and apple-touch-icon use the updated icon asset instead of the current one (update references in frontend/index.html).",
-        "All brand images are loaded from static frontend assets under /assets/generated/ (no backend routing for images)."
+        "After the build completes, the newly downloadable project ZIP contains a `frontend/dist/` directory.",
+        "`frontend/dist/` includes at minimum `index.html` plus bundled asset files (e.g., under `assets/`).",
+        "The ZIP that contains `frontend/dist/` is the one produced by the latest build/version, not the original source-only ZIP download."
       ]
     }
   ],
   "constraints": [
-    "Do not edit files under frontend/src/components/ui (compose existing UI components instead).",
-    "Do not modify frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, or frontend/src/main.tsx.",
-    "Keep all changes within the existing React + TypeScript + Tailwind + React Query stack; no external services or third-party auth changes.",
-    "Maintain reduced-motion accessibility behavior for 3D and new slide transitions."
+    "Respect the existing single-actor Motoko backend architecture; no backend changes are required for this request.",
+    "Do not modify any files under the immutable frontend paths listed in SYSTEM_CONTEXT (compose instead of editing if needed)."
   ],
   "nonGoals": [
-    "No backend (Motoko) feature additions or data persistence changes.",
-    "No email, messaging, or real-time features.",
-    "No redesign of the non-Home pages beyond any necessary global logo/icon updates."
+    "Changing site content, styling, or 3D behavior.",
+    "Using or integrating the 6 uploaded images (Untitled-6.png through Untitled-11.png) into the application."
   ],
   "imageRequirements": {
     "required": [],
-    "edits": [
-      "Different premium logo design with a distinct mark and wordmark (rbs-asia-logo.dim_1200x300.png > rbs-asia-logo-v2.dim_1200x300.png)",
-      "Different square brand icon design matching the new mark (rbs-asia-icon.dim_512x512.png > rbs-asia-icon-v2.dim_512x512.png)"
-    ]
-  },
-  "userProfileUpdate": {
-    "goalsToAdd": [],
-    "goalsToRemove": [],
-    "preferencesToAdd": [],
-    "preferencesToRemove": [],
-    "miscToAdd": [],
-    "miscToRemove": [],
-    "fieldsToSet": {},
-    "fieldsToDelete": []
+    "edits": []
   }
 }

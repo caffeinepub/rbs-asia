@@ -1,0 +1,8 @@
+This directory contains bundled JavaScript, CSS, images, and other static assets generated during the production build.
+
+Files in this directory are automatically created by Vite and include:
+- index-[hash].js - Main application bundle
+- index-[hash].css - Compiled and minified styles
+- [asset]-[hash].[ext] - Optimized images, fonts, and other static files
+
+The [hash] values are content-based fingerprints for cache busting.

@@ -1,82 +1,38 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-12T06:05:07.865Z",
+  "generatedAt": "2026-02-12T10:36:31.356Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 3,
-    "implemented": 3,
+    "total": 1,
+    "implemented": 1,
     "items": [
       {
-        "id": "REQ-10",
-        "summary": "Add a slide-based section on the Home page (a carousel/slider) to showcase key messages (e.g., services/value propositions/insights) with clear navigation controls and smooth transitions, visually integrated with the existing hero/3D experience.",
+        "id": "REQ-14",
+        "summary": "Run and include the production frontend build output in the downloadable project ZIP so that `frontend/dist` exists and contains deployable static assets (including `index.html` and bundled JS/CSS assets), rather than only source folders.",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/src/components/home/HomeMessageCarousel.tsx",
-          "frontend/src/pages/HomePage.tsx",
-          "frontend/src/index.css"
+          "frontend/dist/index.html",
+          "frontend/dist/assets/",
+          "frontend/README.md"
         ],
         "matchedFiles": [
-          "frontend/src/components/home/HomeMessageCarousel.tsx",
-          "frontend/src/pages/HomePage.tsx",
-          "frontend/src/index.css"
-        ]
-      },
-      {
-        "id": "REQ-11",
-        "summary": "Create and apply a different logo design for RBS.ASIA by updating the site-wide brand assets and replacing all current logo/icon references (header logo, footer logo, favicon, and apple-touch-icon) to use the new files served as static frontend assets.",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/public/assets/generated/rbs-asia-logo-v2.dim_1200x300.png",
-          "frontend/public/assets/generated/rbs-asia-icon-v2.dim_512x512.png",
-          "frontend/src/components/layout/SiteHeader.tsx",
-          "frontend/src/components/layout/SiteFooter.tsx",
-          "frontend/index.html"
-        ],
-        "matchedFiles": [
-          "frontend/public/assets/generated/rbs-asia-logo-v2.dim_1200x300.png",
-          "frontend/public/assets/generated/rbs-asia-icon-v2.dim_512x512.png",
-          "frontend/src/components/layout/SiteHeader.tsx",
-          "frontend/src/components/layout/SiteFooter.tsx",
-          "frontend/index.html"
-        ]
-      },
-      {
-        "id": "REQ-9",
-        "summary": "Enhance the Home page hero experience to be more visually attractive by increasing the 3D animation richness (more dynamic motion/objects/layering) while preserving accessibility behavior (respect the existing reduced-motion preference fallback).",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/components/three/HomeHeroScene.tsx",
-          "frontend/src/components/three/HomeHeroLayers.tsx",
-          "frontend/src/pages/HomePage.tsx"
-        ],
-        "matchedFiles": [
-          "frontend/src/components/three/HomeHeroScene.tsx",
-          "frontend/src/components/three/HomeHeroLayers.tsx",
-          "frontend/src/pages/HomePage.tsx"
+          "frontend/dist/index.html"
         ]
       }
     ]
   },
   "changedFiles": [
     "build-request.json",
-    "build-template/README.md",
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
-    "frontend/index.html",
-    "frontend/public/assets/generated/rbs-asia-icon-v2.dim_512x512.png",
-    "frontend/public/assets/generated/rbs-asia-logo-v2.dim_1200x300.png",
-    "frontend/src/components/home/HomeMessageCarousel.tsx",
-    "frontend/src/components/layout/SiteFooter.tsx",
-    "frontend/src/components/layout/SiteHeader.tsx",
-    "frontend/src/components/three/HomeHeroLayers.tsx",
-    "frontend/src/components/three/HomeHeroScene.tsx",
-    "frontend/src/index.css",
-    "frontend/src/pages/HomePage.tsx",
+    "frontend/dist/assets/.gitkeep",
+    "frontend/dist/env.json",
+    "frontend/dist/index.html",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

@@ -1,11 +1,16 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 5,
+  "projectStateVersion": 9,
   "summary": "Create an immersive 10-page financial risk management website (investment, market, credit risk) with 3D elements and user-selectable/choose-your-own content for RBS.ASIA.",
-  "architectural_notes": [],
-  "known_issues": [],
-  "isFixRequest": false,
-  "imageRequirements": "## Edit Images\n- Different premium logo design with a distinct mark and wordmark (rbs-asia-logo.dim_1200x300.png > rbs-asia-logo-v2.dim_1200x300.png)\n- Different square brand icon design matching the new mark (rbs-asia-icon.dim_512x512.png > rbs-asia-icon-v2.dim_512x512.png)",
+  "architectural_notes": [
+    "Production-ready static files for cPanel hosting should come from a frontend build output (e.g., frontend/dist); downloaded ZIP may contain only source until a build is triggered."
+  ],
+  "known_issues": [
+    "Home page appears too dark; needs lighter styling/brightness adjustment.",
+    "Downloaded project ZIP lacks frontend/dist (only source folders present); requires triggering a build to produce dist output.",
+    "User reports inability to download the latest built ZIP (keeps downloading the same old source ZIP); may be unable to access/find the Versions page/button in the UI."
+  ],
+  "isFixRequest": true,
   "existing_features": [
     {
       "id": "feature-create-a-10-page-website-named-rbs-asia-focused-on-financial-risk-management-covering-investment-risk-market-risk-and-credit-risk-with-clear-navigation-between-all-pages",
@@ -94,6 +99,22 @@
         "REQ-11"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-add-a-short-english-build-deploy-note-in-a-repository-document-e-g-readme-md-or-an-existing-docs-file-explaining-where-the-production-build-output-lives-frontend-dist-and-how-to-generate-it-locally-install-dependencies-and-run-the-frontend-build",
+      "title": "Add a short, English build/deploy note in a repository document (e.g., `README.md` or an existing docs file) explaining where the production build output lives (`frontend/dist`) and how to generate it locally (install dependencies and run the frontend build).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-run-and-include-the-production-frontend-build-output-in-the-downloadable-project-zip-so-that-frontend-dist-exists-and-contains-deployable-static-assets-including-index-html-and-bundled-js-css-assets-rather-than-only-source-folders",
+      "title": "Run and include the production frontend build output in the downloadable project ZIP so that `frontend/dist` exists and contains deployable static assets (including `index.html` and bundled JS/CSS assets), rather than only source folders.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -131,6 +152,14 @@
       "id": "AR-6",
       "summary": "Create a different logo design for RBS.ASIA (update the existing wordmark/icon brand assets accordingly).",
       "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Run the project build and ensure the downloadable ZIP includes the production frontend build output at `frontend/dist` (i.e., the built static assets are present, not only source folders like `src`, `index.html`, and `tailwind.config.js`).",
+      "reqIds": [
+        "REQ-12"
+      ],
       "status": "pending"
     }
   ],
