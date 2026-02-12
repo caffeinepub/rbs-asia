@@ -1,0 +1,36 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-12T06:05:07.860Z",
+  "summary": "REQ-9/10/11 appear implemented: Home hero 3D scene is enriched with additional animated layers and has a reduced-motion fallback; a new Home carousel with 3 slides, navigation, and auto-advance pause-on-interaction was added with reduced-motion-safe transitions; site-wide logo/icon assets were updated in header, footer, and index.html to the new v2 files under /assets/generated/. Also includes unrelated global theme/style changes and footer attribution changes not requested.",
+  "missing_requirements": [],
+  "hallucinated_features": [
+    {
+      "description": "Global visual theme overhaul (new OKLCH palette variables, typography scale, animation utilities) beyond the requested Home/hero/carousel/logo updates.",
+      "reason": "BuildRequest did not request a global color/typography/theme revamp; only Home hero/carousel and logo/icon asset swaps were requested.",
+      "evidence": [
+        "frontend/src/index.css"
+      ]
+    },
+    {
+      "description": "Added/updated caffeine.ai footer attribution link with UTM tracking.",
+      "reason": "BuildRequest did not mention adding or changing third-party attribution/marketing links.",
+      "evidence": [
+        "frontend/src/components/layout/SiteFooter.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.66,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/index.html",
+    "frontend/src/components/home/HomeMessageCarousel.tsx",
+    "frontend/src/components/layout/SiteFooter.tsx",
+    "frontend/src/components/layout/SiteHeader.tsx",
+    "frontend/src/components/three/HomeHeroLayers.tsx",
+    "frontend/src/components/three/HomeHeroScene.tsx",
+    "frontend/src/index.css",
+    "frontend/src/pages/HomePage.tsx",
+    "project_state.json"
+  ]
+}

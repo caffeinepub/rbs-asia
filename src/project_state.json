@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Create an immersive 10-page financial risk management website (investment, market, credit risk) with 3D elements and user-selectable/choose-your-own content for RBS.ASIA.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Edit Images\n- Different premium logo design with a distinct mark and wordmark (rbs-asia-logo.dim_1200x300.png > rbs-asia-logo-v2.dim_1200x300.png)\n- Different square brand icon design matching the new mark (rbs-asia-icon.dim_512x512.png > rbs-asia-icon-v2.dim_512x512.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-10-page-website-named-rbs-asia-focused-on-financial-risk-management-covering-investment-risk-market-risk-and-credit-risk-with-clear-navigation-between-all-pages",
+      "title": "Create a 10-page website named “RBS.ASIA” focused on Financial Risk Management, covering investment risk, market risk, and credit risk, with clear navigation between all pages.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-10-pages-with-coherent-english-domain-appropriate-content-sections-use-the-following-page-set-1-home-2-about-3-risk-services-overview-4-investment-risk-5-market-risk-6-credit-risk-7-risk-governance-framework-8-risk-analytics-stress-testing-9-insights-resources-10-contact",
+      "title": "Implement the 10 pages with coherent, English, domain-appropriate content sections. Use the following page set: (1) Home, (2) About, (3) Risk Services Overview, (4) Investment Risk, (5) Market Risk, (6) Credit Risk, (7) Risk Governance & Framework, (8) Risk Analytics & Stress Testing, (9) Insights/Resources, (10) Contact.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-immersive-3d-elements-across-the-site-using-react-three-fiber-three-js-including-at-least-one-interactive-3d-hero-scene-on-the-home-page-and-lighter-weight-3d-accents-on-additional-pages",
+      "title": "Add immersive 3D elements across the site using React Three Fiber (Three.js), including at least one interactive 3D hero scene on the Home page and lighter-weight 3D accents on additional pages.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-choose-your-own-content-experience-that-lets-visitors-select-what-they-want-to-see-e-g-audience-type-risk-focus-areas-and-depth-level-and-dynamically-adapts-page-content-and-recommended-navigation-accordingly",
+      "title": "Build a “choose-your-own content” experience that lets visitors select what they want to see (e.g., audience type, risk focus areas, and depth level) and dynamically adapts page content and recommended navigation accordingly.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-apply-one-creative-coherent-visual-theme-colors-typography-layout-motion-appropriate-for-a-premium-financial-risk-brand-and-enforce-it-consistently-across-all-10-pages-avoid-default-unstyled-look",
+      "title": "Define and apply one creative, coherent visual theme (colors, typography, layout, motion) appropriate for a premium financial risk brand, and enforce it consistently across all 10 pages (avoid default/unstyled look).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-global-layout-including-a-top-navigation-bar-footer-and-page-to-page-transitions-that-support-an-immersive-browsing-feel-e-g-smooth-section-reveal-subtle-animated-transitions",
+      "title": "Create a global layout including a top navigation bar, footer, and page-to-page transitions that support an immersive browsing feel (e.g., smooth section reveal, subtle animated transitions).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-contact-page-with-a-client-side-form-no-email-third-party-integrations-that-validates-inputs-and-presents-a-clear-success-state-store-submissions-locally-in-the-browser-for-demo-purposes",
+      "title": "Add a Contact page with a client-side form (no email/third-party integrations) that validates inputs and presents a clear success state; store submissions locally in the browser for demo purposes.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-static-brand-imagery-and-icons-for-rbs-asia-logo-abstract-risk-themed-visuals-and-render-them-from-the-frontend-as-static-assets-not-via-backend",
+      "title": "Generate and include static brand imagery and icons for RBS.ASIA (logo + abstract risk-themed visuals) and render them from the frontend as static assets (not via backend).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enhance-the-home-page-hero-experience-to-be-more-visually-attractive-by-increasing-the-3d-animation-richness-more-dynamic-motion-objects-layering-while-preserving-accessibility-behavior-respect-the-existing-reduced-motion-preference-fallback",
+      "title": "Enhance the Home page hero experience to be more visually attractive by increasing the 3D animation richness (more dynamic motion/objects/layering) while preserving accessibility behavior (respect the existing reduced-motion preference fallback).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-slide-based-section-on-the-home-page-a-carousel-slider-to-showcase-key-messages-e-g-services-value-propositions-insights-with-clear-navigation-controls-and-smooth-transitions-visually-integrated-with-the-existing-hero-3d-experience",
+      "title": "Add a slide-based section on the Home page (a carousel/slider) to showcase key messages (e.g., services/value propositions/insights) with clear navigation controls and smooth transitions, visually integrated with the existing hero/3D experience.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-and-apply-a-different-logo-design-for-rbs-asia-by-updating-the-site-wide-brand-assets-and-replacing-all-current-logo-icon-references-header-logo-footer-logo-favicon-and-apple-touch-icon-to-use-the-new-files-served-as-static-frontend-assets",
+      "title": "Create and apply a different logo design for RBS.ASIA by updating the site-wide brand assets and replacing all current logo/icon references (header logo, footer logo, favicon, and apple-touch-icon) to use the new files served as static frontend assets.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build a 10-page website for Financial Risk Management covering investment, market, and credit risk.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add 3D elements and an immersive browsing experience across the site.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Implement choose-your-own/user-selectable content experience (interactive content selection/personalization).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Revamp the Home page to be more attractive, with increased 3D animation/visual impact.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add a slide-based component on the Home page (e.g., hero/content carousel) integrated with the 3D experience.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Create a different logo design for RBS.ASIA (update the existing wordmark/icon brand assets accordingly).",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "3d",
+  "projectName": "RBS.ASIA",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,95 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Revamp Home hero (richer 3D), add Home carousel, and update RBS.ASIA brand assets",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "summary": "Increase the richness of the Home hero 3D scene while preserving reduced-motion accessibility and keeping performance smooth.",
+      "acceptanceCriteria": [
+        "On the Home page, the hero area displays a noticeably richer 3D scene than the current single distorted sphere + particle field.",
+        "When the user prefers reduced motion, the Home hero does not render the animated Canvas scene and instead shows a static/low-motion fallback (no continuous animation).",
+        "No regressions in page performance that cause obvious stutter on typical laptop/desktop GPUs (scene should remain responsive and not block scrolling)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/three/HomeHeroScene.tsx",
+          "operation": "modify",
+          "description": "Upgrade the hero scene composition (e.g., add layered objects such as multiple meshes/rings/instanced particles, depth/parallax, and more dynamic motion) while keeping the existing prefers-reduced-motion fallback behavior (no animated Canvas when reduced motion is enabled). Ensure the Canvas wrapper does not block scrolling/interactions (e.g., pointer-events handling) and tune rendering settings for responsiveness (e.g., DPR limits, efficient geometry/material usage)."
+        },
+        {
+          "path": "frontend/src/components/three/HomeHeroLayers.tsx",
+          "operation": "create",
+          "description": "Add a small set of reusable 3D layer components/helpers used by HomeHeroScene (e.g., background starfield layer, midground accents, foreground hero object group) structured to minimize per-frame work and support easy richness increases without performance regressions."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Adjust the Home hero section layout as needed to visually integrate the richer 3D scene behind PageHero content (maintain existing CTAs and ensure the hero remains readable on mobile/desktop)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Add a slide-based carousel section to the Home page with clear controls, smooth (or reduced) transitions, and readable content across breakpoints.",
+      "acceptanceCriteria": [
+        "The Home page includes a slider/carousel component with at least 3 slides and visible navigation (arrows and/or dots) and optional auto-advance that can be paused/stopped via user interaction.",
+        "Slide content is readable on mobile and desktop, and transitions do not trigger motion when reduced-motion is enabled (use instant transitions or a minimal fade).",
+        "Carousel does not break existing Home page navigation/CTAs (\"Personalize Your Experience\" and \"Explore Services\" still work)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/home/HomeMessageCarousel.tsx",
+          "operation": "create",
+          "description": "Implement a Home page carousel with at least 3 slides, visible navigation controls (arrows and dots), and optional auto-advance that stops/pauses on user interaction. Respect reduced motion via useReducedMotionPreference (instant switch or minimal fade when reduced motion is enabled). Use shadcn-ui components (e.g., Button, Card) to keep styling consistent—verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Wire the new HomeMessageCarousel into the Home page as a slide-based section visually integrated with the hero (positioning/spacing/background treatment), without changing the existing \"Personalize Your Experience\" and \"Explore Services\" CTA behaviors."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add/adjust minimal global utility styles if needed to support carousel transitions and ensure reduced-motion disables any new transition animations (do not introduce new global stylesheet files)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Replace all site-wide logo/icon references with updated static assets (header, footer, favicon, apple-touch-icon) served from /assets/generated/.",
+      "acceptanceCriteria": [
+        "Site header and footer display the updated RBS.ASIA logo asset instead of the current one.",
+        "The browser tab favicon and apple-touch-icon use the updated icon asset instead of the current one (update references in frontend/index.html).",
+        "All brand images are loaded from static frontend assets under /assets/generated/ (no backend routing for images)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/rbs-asia-logo-v2.dim_1200x300.png",
+          "operation": "create",
+          "description": "Add the new RBS.ASIA premium logo asset (distinct mark + wordmark) as a static frontend asset to replace prior logo references."
+        },
+        {
+          "path": "frontend/public/assets/generated/rbs-asia-icon-v2.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the new square brand icon asset matching the updated mark as a static frontend asset to replace prior icon references."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Update the header logo image source to use the new generated asset at frontend/public/assets/generated/rbs-asia-logo-v2.dim_1200x300.png (served under /assets/generated/...)."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteFooter.tsx",
+          "operation": "modify",
+          "description": "Update the footer logo image source to use the new generated asset at frontend/public/assets/generated/rbs-asia-logo-v2.dim_1200x300.png (served under /assets/generated/...)."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Update favicon and apple-touch-icon references to use frontend/public/assets/generated/rbs-asia-icon-v2.dim_512x512.png (served under /assets/generated/...)."
+        }
+      ]
+    }
+  ]
+}
